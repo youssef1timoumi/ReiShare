@@ -3,6 +3,10 @@ from bs4 import BeautifulSoup
 import os
 import time
 from urllib.parse import urljoin, urlparse
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 stats = {'files': 0, 'total_bytes': 0, 'start_time': time.time()}
 
@@ -31,4 +35,10 @@ def download_folder(url, local_dir):
                 speed = stats['total_bytes'] / elapsed / 1024 / 1024
                 print(f"Files: {stats['files']} | Size: {stats['total_bytes']/1024/1024:.1f}MB | Speed: {speed:.1f}MB/s")
 
-download_folder('http://192.168.0.187:8000/', 'downloaded_folder')
+# Get server configuration from .env file
+server_ip = os.getenv('SERVER_IP', '192.168.0.187')
+server_port = os.getenv('SERVER_PORT', '8000')
+server_url = f'http://{server_ip}:{server_port}/'
+
+print(f"ReiShare - Connecting to {server_url}")
+download_folder(server_url, 'downloaded_folder')

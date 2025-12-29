@@ -46,17 +46,17 @@ def get_folder_size(directory):
     return total_size
 
 def monitor_progress(server_url, local_dir):
-    print("🔍 Analyzing download progress...\n")
+    print("Analyzing download progress...\n")
     
     # Get server files
-    print("📡 Fetching server file list...")
+    print("Fetching server file list...")
     server_files = get_server_file_list(server_url)
     if not server_files:
-        print("❌ Could not connect to server or no files found")
+        print("Could not connect to server or no files found")
         return
     
     # Get local files
-    print("📁 Scanning local files...")
+    print("Scanning local files...")
     local_files = get_local_files(local_dir)
     local_size = get_folder_size(local_dir)
     
@@ -68,14 +68,14 @@ def monitor_progress(server_url, local_dir):
     progress_percent = (downloaded_files / total_files * 100) if total_files > 0 else 0
     
     # Display results
-    print(f"\n📊 DOWNLOAD PROGRESS")
+    print(f"\nDOWNLOAD PROGRESS")
     print(f"{'='*50}")
-    print(f"📈 Progress: {progress_percent:.1f}% ({downloaded_files}/{total_files} files)")
-    print(f"💾 Downloaded: {local_size/1024/1024/1024:.2f} GB")
-    print(f"📋 Missing files: {len(missing_files)}")
+    print(f"Progress: {progress_percent:.1f}% ({downloaded_files}/{total_files} files)")
+    print(f"Downloaded: {local_size/1024/1024/1024:.2f} GB")
+    print(f"Missing files: {len(missing_files)}")
     
     if missing_files:
-        print(f"\n🔍 Next files to download:")
+        print(f"\nNext files to download:")
         for i, file in enumerate(missing_files[:10]):
             print(f"   {i+1}. {file}")
         if len(missing_files) > 10:
@@ -84,9 +84,9 @@ def monitor_progress(server_url, local_dir):
     print(f"\n{'='*50}")
     
     if progress_percent >= 100:
-        print("🎉 Download complete!")
+        print("Download complete!")
     else:
-        print(f"⏳ {len(missing_files)} files remaining")
+        print(f"{len(missing_files)} files remaining")
 
 if __name__ == "__main__":
     server_url = input("Enter server URL (e.g., http://192.168.1.100:8000/): ").strip()
@@ -99,11 +99,11 @@ if __name__ == "__main__":
         while True:
             monitor_progress(server_url, local_dir)
             
-            choice = input("\n🔄 Press Enter to refresh, 'q' to quit: ").strip().lower()
+            choice = input("\nPress Enter to refresh, 'q' to quit: ").strip().lower()
             if choice == 'q':
                 break
             
             print("\n" + "="*60 + "\n")
             
     except KeyboardInterrupt:
-        print("\n👋 Goodbye!")
+        print("\nGoodbye!")
